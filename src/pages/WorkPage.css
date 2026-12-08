@@ -1,9 +1,20 @@
+.work-page {
+  background-color: var(--bg-primary);
+}
+
+.work-hero-lead {
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  color: var(--text-secondary);
+  max-width: 65ch;
+  line-height: 1.65;
+}
+
 .work-filter-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 3.5rem;
+  gap: 0.625rem;
+  margin-bottom: 2.5rem;
 }
 
 .work-filter-btn {
@@ -12,55 +23,69 @@
   font-weight: 600;
   padding: 0.5rem 1.125rem;
   border-radius: var(--radius-full);
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
   color: var(--text-primary);
-  min-height: 44px;
+  min-height: 42px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: all var(--duration-fast) var(--ease-out);
+  transition: background-color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out);
 }
 
 .work-filter-btn:hover {
-  color: var(--color-burnt-orange);
-  border-color: var(--color-burnt-orange);
+  background: var(--bg-secondary);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
 }
 
 .work-filter-btn.active {
-  background: var(--color-burnt-orange);
-  border-color: var(--color-burnt-orange);
-  color: #FFFFFF;
-  font-weight: 600;
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--bg-surface);
+  font-weight: 700;
 }
 
 .work-disclaimer-box {
   background: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 1.25rem 1.75rem;
-  margin-bottom: 3rem;
+  border-radius: var(--radius-xl);
+  padding: 1.125rem 1.5rem;
+  margin-bottom: 2rem;
   display: flex;
-  align-items: center;
-  gap: 1rem;
+  align-items: flex-start;
+  gap: 0.875rem;
+}
+
+.work-disclaimer-text {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.work-disclaimer-text strong {
+  color: var(--text-primary);
 }
 
 .work-detail-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 4rem;
+  gap: 2.25rem;
 }
 
 .work-card-expanded {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-2xl);
   box-shadow: var(--shadow-card);
   overflow: hidden;
   display: grid;
-  grid-template-columns: 1fr;
-  transition: border-color var(--duration-normal) var(--ease-out),
-              box-shadow var(--duration-normal) var(--ease-out);
+  grid-template-columns: minmax(0, 1fr);
+  transition: border-color var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-fast) var(--ease-out);
 }
 
 .work-card-expanded:hover {
@@ -70,22 +95,25 @@
 
 @media (min-width: 1024px) {
   .work-card-expanded {
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   }
 }
 
 .work-card-img-wrap {
   position: relative;
   overflow: hidden;
-  background: #000;
-  min-height: 340px;
+  background: var(--bg-dark-contrast);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 320px;
 }
 
 .work-card-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform var(--duration-deliberate) var(--ease-out);
+  transition: transform var(--duration-deliberate) var(--ease-surface);
 }
 
 .work-card-expanded:hover .work-card-img {
@@ -93,21 +121,72 @@
 }
 
 .work-card-body {
-  padding: clamp(2rem, 4vw, 3.5rem);
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.work-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-primary);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.625rem;
+}
+
+.work-card-meta-sep {
+  color: var(--text-muted);
+}
+
+.work-card-meta-year {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.work-card-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 0.875rem;
+  line-height: 1.15;
+}
+
+.work-card-title a:hover {
+  color: var(--color-primary);
+}
+
+.work-card-summary {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
+}
+
+.work-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
 }
 
 @media (max-width: 640px) {
   .work-card-img-wrap {
-    min-height: 200px;
+    min-height: 0;
     aspect-ratio: 16 / 10;
   }
 
   .work-filter-bar {
     gap: 0.5rem;
-    margin-bottom: 2rem;
+    margin-bottom: 1.75rem;
   }
 
   .work-card-body {
@@ -115,6 +194,6 @@
   }
 
   .work-detail-grid {
-    gap: 2.5rem;
+    gap: 1.75rem;
   }
 }

@@ -1,76 +1,107 @@
 :root {
-  /* Brand Core Colors */
-  --color-black: #101010;
-  --color-black-deep: #161616;
-  --color-burnt-orange: #D53607;
-  --color-burnt-orange-hover: #E84214;
-  --color-warm-ivory: #E6D5BD;
-  --color-warm-ivory-muted: #D9C7AC;
-  --color-white: #FFFFFF;
-  --color-off-white: #F7F5F0;
+  /* VYROBYTEX Studio System — Finalized Stitch Palette (Terracotta & Linen Sand) */
+  --color-primary: #B84A27;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #9E3D1E;
+  --color-on-primary-container: #F6E6DF;
 
-  /* Surfaces - Light Theme */
-  --bg-primary: #FFFFFF;
-  --bg-secondary: #F7F5F0;
+  --color-secondary: #7C5639;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #F6E6DF;
+  --color-on-secondary-container: #9E3D1E;
+
+  --color-tertiary: #1B403B;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #335752;
+  --color-on-tertiary-container: #A5CBC5;
+
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #93000A;
+
+  /* Surfaces — Linen Sand, Soft Cream & Pure White Layering */
+  --bg-primary: #FBF7F2;
+  --bg-secondary: #F7EFE8;
+  --bg-tertiary: #F6E6DF;
   --bg-surface: #FFFFFF;
-  --bg-surface-elevated: #F7F5F0;
-  --bg-surface-glass: rgba(255, 255, 255, 0.88);
-  --bg-warm-section: #F7F5F0;
-  --bg-dark-contrast: #101010;
+  --bg-surface-elevated: #F7EFE8;
+  --bg-surface-container: #F6E6DF;
+  --bg-surface-container-high: #EFE2D6;
+  --bg-surface-container-highest: #E5D7CA;
+  --bg-surface-variant: #F6E6DF;
+  --bg-surface-dim: #E5D7CA;
+  --bg-surface-glass: rgba(255, 255, 255, 0.94);
+  --bg-warm-section: #F7EFE8;
+  --bg-dark-contrast: #221B18;
+  --bg-inverse-on-surface: #FBF7F2;
 
-  /* Text Colors - High Contrast */
-  --text-primary: #101010;
-  --text-secondary: #4A4640;
-  --text-muted: #7A746B;
-  --text-dim: #A8A297;
+  /* Text Colors — High Contrast Deep Espresso Ink */
+  --text-primary: #221B18;
+  --text-secondary: #5C4E47;
+  --text-muted: #7E6F68;
+  --text-dim: #9A8B83;
   --text-inverse: #FFFFFF;
-  --text-orange: #D53607;
+  --text-accent: #B84A27;
 
-  /* Borders & Dividers */
-  --border-subtle: rgba(16, 16, 16, 0.08);
-  --border-medium: rgba(16, 16, 16, 0.16);
-  --border-strong: rgba(16, 16, 16, 0.30);
-  --border-accent: rgba(213, 54, 7, 0.50);
-  --border-accent-solid: #D53607;
+  /* Legacy Aliases (Preserved with High-Contrast Stitch Mappings) */
+  --color-black: #221B18;
+  --color-black-deep: #181311;
+  --color-burnt-orange: #B84A27;
+  --color-burnt-orange-hover: #9E3D1E;
+  --color-warm-ivory: #7C5639;
+  --color-warm-ivory-muted: #7E6F68;
+  --color-white: #FFFFFF;
+  --color-off-white: #FBF7F2;
+  --text-orange: #B84A27;
 
-  /* Accents, Glows & Shadows */
-  --glow-orange: 0 0 35px rgba(213, 54, 7, 0.22);
-  --glow-orange-subtle: 0 0 15px rgba(213, 54, 7, 0.14);
-  --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.05);
-  --shadow-elevated: 0 18px 45px rgba(0, 0, 0, 0.09);
-  --shadow-float: 0 12px 36px rgba(0, 0, 0, 0.12);
+  /* Borders & Hairline Dividers */
+  --border-subtle: #EADFD5;
+  --border-medium: #E5D7CA;
+  --border-strong: #C9B7A7;
+  --border-accent: #B84A27;
+  --border-accent-solid: #B84A27;
+
+  /* Accents & Soft Ambient Shadows */
+  --glow-orange: 0 8px 28px rgba(184, 74, 39, 0.16);
+  --glow-orange-subtle: 0 4px 14px rgba(184, 74, 39, 0.10);
+  --shadow-card: 0 1px 3px rgba(34, 27, 24, 0.04);
+  --shadow-elevated: 0 10px 28px rgba(34, 27, 24, 0.08);
+  --shadow-float: 0 12px 32px rgba(34, 27, 24, 0.12);
 
   /* Typography */
-  --font-display: 'Syne', sans-serif;
-  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: 'Wix Madefor Display', sans-serif;
+  --font-body: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Red Hat Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Spacing System */
-  --space-2xs: 0.25rem;
-  --space-xs: 0.5rem;
-  --space-sm: 0.75rem;
-  --space-md: 1rem;
-  --space-lg: 1.5rem;
-  --space-xl: 2rem;
-  --space-2xl: 3rem;
-  --space-3xl: 4.5rem;
-  --space-4xl: 6rem;
-  --space-5xl: 8rem;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 80px;
+  --space-5xl: 96px;
 
-  /* Transitions */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Motion & Transitions */
+  --ease-out: ease-out;
+  --ease-surface: cubic-bezier(0.2, 0, 0, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --duration-fast: 150ms;
-  --duration-normal: 250ms;
-  --duration-slow: 450ms;
-  --duration-deliberate: 700ms;
+  --duration-fast: 120ms;
+  --duration-normal: 240ms;
+  --duration-slow: 360ms;
+  --duration-deliberate: 500ms;
 
   /* Radii */
-  --radius-xs: 4px;
-  --radius-sm: 8px;
+  --radius-xs: 6px;
+  --radius-sm: 6px;
   --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 28px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
   --radius-full: 9999px;
 
   /* Z-Index Hierarchy */

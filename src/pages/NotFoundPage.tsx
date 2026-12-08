@@ -18,18 +18,30 @@ export const NotFoundPage: React.FC = () => {
         alignItems: 'center',
         justifyContent: 'center',
         textAlign: 'center',
-        padding: '6rem 1.5rem',
+        padding: '7rem 1.5rem 5rem',
+        backgroundColor: 'var(--bg-primary)',
       }}
     >
-      <div style={{ maxWidth: 560 }}>
+      <div
+        style={{
+          maxWidth: 560,
+          width: '100%',
+          backgroundColor: 'var(--bg-surface)',
+          border: '1px solid var(--border-subtle)',
+          borderRadius: 'var(--radius-2xl)',
+          padding: 'clamp(2rem, 5vw, 3rem)',
+          boxShadow: 'var(--shadow-card)',
+        }}
+      >
         <div
           style={{
             fontFamily: 'var(--font-mono)',
-            fontSize: '1rem',
-            color: 'var(--color-burnt-orange)',
-            fontWeight: 700,
-            letterSpacing: '0.1em',
-            marginBottom: '1rem',
+            fontSize: '0.75rem',
+            color: 'var(--color-primary)',
+            fontWeight: 600,
+            letterSpacing: '0.08em',
+            textTransform: 'uppercase',
+            marginBottom: '0.75rem',
           }}
         >
           404 ERROR // PAGE NOT FOUND
@@ -37,12 +49,13 @@ export const NotFoundPage: React.FC = () => {
 
         <h1
           style={{
-            fontSize: 'clamp(3rem, 7vw, 5.5rem)',
+            fontFamily: 'var(--font-display)',
+            fontSize: 'clamp(2.25rem, 5vw, 3.25rem)',
             fontWeight: 800,
-            letterSpacing: '-0.03em',
+            letterSpacing: '-0.025em',
             color: 'var(--text-primary)',
-            marginBottom: '1.5rem',
-            lineHeight: 1,
+            marginBottom: '1rem',
+            lineHeight: 1.1,
           }}
         >
           Lost in Space.
@@ -50,17 +63,17 @@ export const NotFoundPage: React.FC = () => {
 
         <p
           style={{
-            fontSize: '1.125rem',
+            fontSize: '1.0625rem',
             color: 'var(--text-secondary)',
-            lineHeight: 1.6,
-            marginBottom: '2.5rem',
+            lineHeight: 1.65,
+            marginBottom: '2rem',
           }}
         >
           The page you are looking for doesn't exist, has been relocated, or is undergoing
           architectural refinements.
         </p>
 
-        <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'center' }}>
           <Button
             to={ROUTES.HOME}
             variant="primary"

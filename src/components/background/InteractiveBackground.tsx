@@ -80,9 +80,9 @@ export const InteractiveBackground: React.FC = () => {
         currentY,
         Math.min(width, height) * 0.65
       );
-      gradient.addColorStop(0, 'rgba(213, 54, 7, 0.045)');
-      gradient.addColorStop(0.5, 'rgba(230, 213, 189, 0.25)');
-      gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      gradient.addColorStop(0, 'rgba(184, 74, 39, 0.04)');
+      gradient.addColorStop(0.5, 'rgba(247, 239, 232, 0.35)');
+      gradient.addColorStop(1, 'rgba(251, 247, 242, 0)');
 
       ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, width, height);
@@ -108,8 +108,8 @@ export const InteractiveBackground: React.FC = () => {
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         const isAccent = i % 3 === 0;
         ctx.fillStyle = isAccent
-          ? `rgba(213, 54, 7, ${p.baseAlpha * 0.5 + proxFactor * 0.2})`
-          : `rgba(16, 16, 16, ${p.baseAlpha * 0.25 + proxFactor * 0.1})`;
+          ? `rgba(184, 74, 39, ${p.baseAlpha * 0.45 + proxFactor * 0.18})`
+          : `rgba(34, 27, 24, ${p.baseAlpha * 0.2 + proxFactor * 0.08})`;
         ctx.fill();
       }
 

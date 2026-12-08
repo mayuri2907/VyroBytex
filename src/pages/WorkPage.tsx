@@ -42,8 +42,8 @@ export const WorkPage: React.FC = () => {
       <section ref={heroRef} className="services-page-hero">
         <div className="container">
           <div data-gsap="fade-up">
-            <Badge variant="concept" className="mb-4">
-              Selected Work & Concept Showcases
+            <Badge variant="concept">
+              Selected Work &amp; Concept Showcases
             </Badge>
 
             <h1 className="page-hero-title">
@@ -51,14 +51,7 @@ export const WorkPage: React.FC = () => {
               <span className="outlined-text">Tested in Production.</span>
             </h1>
 
-            <p
-              style={{
-                fontSize: 'clamp(1.125rem, 1.6vw, 1.375rem)',
-                color: 'var(--text-secondary)',
-                maxWidth: 780,
-                lineHeight: 1.65,
-              }}
-            >
+            <p className="work-hero-lead">
               Explore our curated digital projects and high-fidelity concept architectures. Each build
               demonstrates our standard for visual art direction, micro-interactions, responsive
               layouts, and clean engineering.
@@ -72,9 +65,9 @@ export const WorkPage: React.FC = () => {
         <div className="container">
           {/* Integrity Note */}
           <div className="work-disclaimer-box" data-gsap="fade-up">
-            <ShieldCheck size={20} color="var(--color-burnt-orange)" style={{ flexShrink: 0 }} />
-            <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', margin: 0 }}>
-              <strong style={{ color: 'var(--color-warm-ivory)' }}>Honest Portfolio Standard:</strong>{' '}
+            <ShieldCheck size={20} color="var(--color-primary)" style={{ flexShrink: 0, marginTop: '2px' }} />
+            <p className="work-disclaimer-text">
+              <strong>Honest Portfolio Standard:</strong>{' '}
               All featured items are genuine design architectures or clearly identified concept showcases
               engineered by Vyrobytex to demonstrate specific technical capabilities, interaction design, and
               code quality.
@@ -131,34 +124,13 @@ export const WorkPage: React.FC = () => {
                   {/* Content */}
                   <div className="work-card-body">
                     <div>
-                      <div
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '0.75rem',
-                          fontSize: '0.8125rem',
-                          color: 'var(--color-burnt-orange)',
-                          fontWeight: 700,
-                          letterSpacing: '0.08em',
-                          textTransform: 'uppercase',
-                          marginBottom: '0.75rem',
-                        }}
-                      >
+                      <div className="work-card-meta">
                         <span>{project.category}</span>
-                        <span style={{ color: 'var(--text-muted)' }}>•</span>
-                        <span style={{ color: 'var(--color-warm-ivory)' }}>{project.year}</span>
+                        <span className="work-card-meta-sep" aria-hidden="true">•</span>
+                        <span className="work-card-meta-year">{project.year}</span>
                       </div>
 
-                      <h2
-                        style={{
-                          fontSize: 'clamp(1.875rem, 3vw, 2.75rem)',
-                          fontWeight: 800,
-                          letterSpacing: '-0.02em',
-                          color: 'var(--text-primary)',
-                          marginBottom: '1rem',
-                          lineHeight: 1.1,
-                        }}
-                      >
+                      <h2 className="work-card-title">
                         <Link
                           to={detailRoute}
                           onMouseEnter={() => setCursorMode('pointer')}
@@ -168,18 +140,9 @@ export const WorkPage: React.FC = () => {
                         </Link>
                       </h2>
 
-                      <p
-                        style={{
-                          fontSize: '1rem',
-                          color: 'var(--text-secondary)',
-                          lineHeight: 1.7,
-                          marginBottom: '1.5rem',
-                        }}
-                      >
-                        {project.summary}
-                      </p>
+                      <p className="work-card-summary">{project.summary}</p>
 
-                      <div className="project-tags-wrap" style={{ marginBottom: '2rem' }}>
+                      <div className="project-tags-wrap">
                         {project.tags.map((t) => (
                           <span key={t} className="project-tag">
                             {t}
@@ -188,7 +151,7 @@ export const WorkPage: React.FC = () => {
                       </div>
                     </div>
 
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.875rem', alignItems: 'center' }}>
+                    <div className="work-card-actions">
                       <Button
                         to={detailRoute}
                         variant="primary"

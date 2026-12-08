@@ -20,22 +20,25 @@ export const Badge: React.FC<BadgeProps> = ({
       <span
         className={`glass-pill ${className}`}
         style={{
-          border: '1px solid var(--border-medium)',
-          background: 'var(--bg-secondary)',
+          border: '1px solid var(--border-subtle)',
+          background: 'var(--bg-surface)',
           color: 'var(--text-primary)',
-          letterSpacing: '0.04em',
+          fontFamily: 'var(--font-mono)',
+          letterSpacing: '0.06em',
           textTransform: 'uppercase',
-          fontSize: '0.6875rem',
-          fontWeight: 700,
+          fontSize: '0.75rem',
+          fontWeight: 600,
+          boxShadow: 'var(--shadow-card)',
         }}
       >
         <span
           style={{
-            width: 6,
-            height: 6,
+            width: 7,
+            height: 7,
             borderRadius: '50%',
-            backgroundColor: 'var(--color-burnt-orange)',
+            backgroundColor: 'var(--color-primary)',
             display: 'inline-block',
+            flexShrink: 0,
           }}
         />
         {children}

@@ -8,13 +8,27 @@ import { useCursor } from '../../hooks/useCursor';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import './ServicesInteractive.css';
 
+function getServiceDetailPath(id: string): string {
+  switch (id) {
+    case 'web-development':
+      return ROUTES.SERVICES_WEB;
+    case 'software-dev':
+      return ROUTES.SERVICES_SOFTWARE;
+    case 'ecommerce':
+      return ROUTES.SERVICES_ECOMMERCE;
+    case 'ai-solutions':
+      return ROUTES.SERVICES_AI;
+    default:
+      return `${ROUTES.SERVICES}#${id}`;
+  }
+}
+
 export const ServicesInteractive: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   useScrollReveal({ triggerRef: sectionRef });
 
   const [activeServiceId, setActiveServiceId] = useState<string | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
-  const [mobileExpandedId, setMobileExpandedId] = useState<string | null>(null);
   const [previewPos, setPreviewPos] = useState({ x: 0, y: 0 });
   const { setCursorMode, resetCursor } = useCursor();
   const previewRef = useRef<HTMLDivElement>(null);
@@ -29,7 +43,6 @@ export const ServicesInteractive: React.FC = () => {
       const previewWidth = 320;
       const previewHeight = 200;
 
-      // Flip preview to left of cursor if approaching right boundary
       const shouldFlipLeft = e.clientX > window.innerWidth - (previewWidth + 40);
       const offsetX = shouldFlipLeft ? -previewWidth - 20 : 40;
       const offsetY = -previewHeight * 0.5;
@@ -44,12 +57,8 @@ export const ServicesInteractive: React.FC = () => {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
-  const toggleDesktopAccordion = (id: string) => {
+  const toggleAccordion = (id: string) => {
     setExpandedId((prev) => (prev === id ? null : id));
-  };
-
-  const toggleMobileAccordion = (id: string) => {
-    setMobileExpandedId((prev) => (prev === id ? null : id));
   };
 
   return (
@@ -60,268 +69,151 @@ export const ServicesInteractive: React.FC = () => {
       aria-label="Services and Solutions"
     >
       <div className="container">
-        {/* Section Header */}
-        <div data-gsap="fade-up">
-          <SectionHeading
-            label="Capabilities"
-            title={
-              <>
-                Engineered for Impact. <br />
-                <span className="outlined-text">Tailored for Scale.</span>
-              </>
-            }
-            subtitle="We combine contemporary design sensibilities with robust technical execution to solve real business challenges."
-          />
-        </div>
+        <div className="services-split-layout">
+          {/* Left Sticky Header Column (Stitch Services 4/8 Split) */}
+          <div className="services-intro-col" data-gsap="fade-up">
+            <SectionHeading
+              label="Capabilities"
+              title={
+                <>
+                  Engineered for Impact. <br />
+                  <span className="outlined-text">Tailored for Scale.</span>
+                </>
+              }
+              subtitle="We combine contemporary design sensibilities with robust technical execution to solve real business challenges."
+            />
 
-        {/* ==========================================================================
-            MOBILE-FIRST VIEW (Screens < 1024px)
-            Clean, touch-friendly stacked cards with clear descriptions & inline features
-           ========================================================================== */}
-        <div className="services-mobile-view" data-gsap-stagger="service-mobile-card">
-          {SERVICES.map((service) => {
-            const isExpanded = mobileExpandedId === service.id;
-
-            return (
-              <article key={service.id} className="service-mobile-card">
-                {/* Header Meta */}
-                <div className="service-mobile-header">
-                  <span className="service-mobile-index">// {service.number}</span>
-                  <span className="service-mobile-tag">{service.tag}</span>
-                </div>
-
-                {/* Service Title */}
-                <h3 className="service-mobile-title">{service.title}</h3>
-
-                {/* Short Description: Always clearly visible and readable without hover */}
-                <p className="service-mobile-desc">{service.shortDescription}</p>
-
-                {/* Core Offerings Chips */}
-                <div className="service-mobile-chips">
-                  {service.offerings.slice(0, 3).map((offering) => (
-                    <span key={offering} className="service-mobile-chip">
-                      {offering}
-                    </span>
-                  ))}
-                  {service.offerings.length > 3 && (
-                    <span className="service-mobile-chip-more">
-                      +{service.offerings.length - 3} more
-                    </span>
-                  )}
-                </div>
-
-                {/* Expandable Details Button */}
-                <button
-                  type="button"
-                  className={`service-mobile-toggle-btn ${isExpanded ? 'expanded' : ''}`}
-                  onClick={() => toggleMobileAccordion(service.id)}
-                  aria-expanded={isExpanded}
-                  aria-controls={`mobile-details-${service.id}`}
-                >
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <Layers size={15} color="var(--color-burnt-orange)" />
-                    <span>{isExpanded ? 'Hide Deliverables & Scope' : 'View Scope & Deliverables'}</span>
-                  </span>
-                  <ChevronDown
-                    size={16}
-                    className={`service-mobile-chevron ${isExpanded ? 'rotated' : ''}`}
-                  />
-                </button>
-
-                {/* Collapsible Details Drawer for Mobile */}
-                <div
-                  id={`mobile-details-${service.id}`}
-                  className={`service-mobile-drawer ${isExpanded ? 'open' : ''}`}
-                  aria-hidden={!isExpanded}
-                >
-                  <div className="service-mobile-drawer-inner">
-                    <p className="service-mobile-full-desc">{service.fullDescription}</p>
-
-                    <div className="service-mobile-deliverables">
-                      <div className="service-mobile-subheading">Key Deliverables</div>
-                      <ul className="service-mobile-deliv-list">
-                        {service.deliverables.map((item) => (
-                          <li key={item} className="service-mobile-deliv-item">
-                            <CheckCircle2
-                              size={14}
-                              color="var(--color-burnt-orange)"
-                              style={{ flexShrink: 0, marginTop: '3px' }}
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div style={{ marginTop: '1.25rem' }}>
-                      <Button
-                        to={`${ROUTES.SERVICES}#${service.id}`}
-                        variant="secondary"
-                        size="sm"
-                        icon={<ArrowUpRight size={14} />}
-                        iconPosition="right"
-                        style={{ width: '100%' }}
-                      >
-                        Explore Complete Scope
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
-        {/* ==========================================================================
-            DESKTOP VIEW (Screens >= 1024px)
-            Large editorial interactive text rows with hover preview and divider lines
-           ========================================================================== */}
-        <div className="services-desktop-view services-rows-container" data-gsap-stagger="service-row-item">
-          {SERVICES.map((service, index) => {
-            const isEven = index % 2 === 1;
-            const isHovered = activeServiceId === service.id;
-            const isExpanded = expandedId === service.id;
-
-            return (
-              <div
-                key={service.id}
-                className={`service-row-item ${isHovered ? 'hovered' : ''}`}
-                onMouseEnter={() => {
-                  setActiveServiceId(service.id);
-                  setCursorMode('explore', 'EXPLORE');
-                }}
-                onMouseLeave={() => {
-                  setActiveServiceId(null);
-                  resetCursor();
-                }}
+            <div className="services-overview-cta">
+              <Button
+                to={ROUTES.SERVICES}
+                variant="secondary"
+                size="md"
+                icon={<ArrowUpRight size={16} />}
+                iconPosition="up-right"
               >
-                {/* Clickable Header */}
-                <button
-                  type="button"
-                  className="service-row-header"
-                  onClick={() => toggleDesktopAccordion(service.id)}
-                  aria-expanded={isExpanded}
+                View Complete Services Overview
+              </Button>
+            </div>
+          </div>
+
+          {/* Right 2-Column Elevated Service Cards Grid */}
+          <div className="services-cards-grid" data-gsap-stagger="service-card">
+            {SERVICES.map((service) => {
+              const isExpanded = expandedId === service.id;
+              const isHovered = activeServiceId === service.id;
+
+              return (
+                <article
+                  key={service.id}
+                  className={`service-card-elevated ${isHovered ? 'hovered' : ''} ${isExpanded ? 'is-expanded' : ''}`}
+                  onMouseEnter={() => {
+                    setActiveServiceId(service.id);
+                    setCursorMode('explore', 'EXPLORE');
+                  }}
+                  onMouseLeave={() => {
+                    setActiveServiceId(null);
+                    resetCursor();
+                  }}
                 >
-                  <div className="service-row-left">
-                    <span className="service-index">{service.number}</span>
-                    <div className="service-title-wrap">
-                      <span
-                        className={`service-title-display ${
-                          isEven && !isHovered ? 'outlined-text' : ''
-                        }`}
-                      >
-                        {service.title}
+                  <div className="service-card-top">
+                    <div className="service-card-meta">
+                      <span className="service-card-eyebrow">
+                        {service.number} / {service.tag}
                       </span>
-                      <span className="service-subtitle-preview">
-                        {service.shortDescription}
-                      </span>
+                    </div>
+
+                    <h3 className="service-card-title">{service.title}</h3>
+                    <p className="service-card-desc">{service.shortDescription}</p>
+
+                    <div className="service-card-chips">
+                      {service.offerings.slice(0, 2).map((offering) => (
+                        <span key={offering} className="service-card-chip">
+                          {offering}
+                        </span>
+                      ))}
+                      {service.offerings.length > 2 && (
+                        <span className="service-card-chip-more">
+                          +{service.offerings.length - 2} more
+                        </span>
+                      )}
                     </div>
                   </div>
 
-                  <div className="service-row-right">
-                    <span className="service-tag-pill">{service.tag}</span>
-                    <div className="service-arrow-indicator" aria-hidden="true">
-                      <ArrowUpRight size={20} />
-                    </div>
+                  {/* Interactive Accordion Toggle */}
+                  <div className="service-card-actions">
+                    <button
+                      type="button"
+                      className={`service-toggle-btn ${isExpanded ? 'expanded' : ''}`}
+                      onClick={() => toggleAccordion(service.id)}
+                      aria-expanded={isExpanded}
+                      aria-controls={`service-details-${service.id}`}
+                    >
+                      <span className="service-toggle-label">
+                        <Layers size={15} className="service-toggle-icon" aria-hidden="true" />
+                        <span>{isExpanded ? 'Hide Scope & Deliverables' : 'View Scope & Deliverables'}</span>
+                      </span>
+                      <ChevronDown
+                        size={16}
+                        className={`service-chevron ${isExpanded ? 'rotated' : ''}`}
+                        aria-hidden="true"
+                      />
+                    </button>
                   </div>
-                </button>
 
-                {/* Accessible Accordion Dropdown on Click */}
-                <div
-                  className={`service-accordion-content ${isExpanded ? 'expanded' : ''}`}
-                  aria-hidden={!isExpanded}
-                >
-                  <div className="service-expanded-grid">
-                    <div>
-                      <p style={{ color: 'var(--text-secondary)', marginBottom: '1.25rem', lineHeight: 1.7 }}>
-                        {service.fullDescription}
-                      </p>
+                  {/* Expandable Scope & Deliverables Panel */}
+                  <div
+                    id={`service-details-${service.id}`}
+                    className={`service-drawer ${isExpanded ? 'open' : ''}`}
+                    aria-hidden={!isExpanded}
+                  >
+                    <div className="service-drawer-inner">
+                      <p className="service-drawer-full-desc">{service.fullDescription}</p>
 
-                      <div style={{ marginTop: '1.25rem' }}>
-                        <div
-                          style={{
-                            fontSize: '0.75rem',
-                            fontWeight: 700,
-                            letterSpacing: '0.08em',
-                            textTransform: 'uppercase',
-                            color: 'var(--color-warm-ivory)',
-                            marginBottom: '0.5rem',
-                          }}
-                        >
-                          Core Offerings
-                        </div>
-                        <div className="capabilities-list">
+                      <div className="service-drawer-block">
+                        <div className="service-drawer-subheading">Core Offerings</div>
+                        <div className="service-card-chips">
                           {service.offerings.map((offering) => (
-                            <span key={offering} className="capability-chip">
+                            <span key={offering} className="service-card-chip">
                               {offering}
                             </span>
                           ))}
                         </div>
                       </div>
-                    </div>
 
-                    <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                      <div>
-                        <div
-                          style={{
-                            fontSize: '0.75rem',
-                            fontWeight: 700,
-                            letterSpacing: '0.08em',
-                            textTransform: 'uppercase',
-                            color: 'var(--color-warm-ivory)',
-                            marginBottom: '0.5rem',
-                          }}
-                        >
-                          Key Deliverables
-                        </div>
-                        <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                          {service.deliverables.map((d) => (
-                            <li
-                              key={d}
-                              style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: '0.5rem',
-                                fontSize: '0.875rem',
-                                color: 'var(--text-secondary)',
-                              }}
-                            >
-                              <CheckCircle2 size={14} color="var(--color-burnt-orange)" />
-                              <span>{d}</span>
+                      <div className="service-drawer-deliverables">
+                        <div className="service-drawer-subheading">Key Deliverables</div>
+                        <ul className="service-deliv-list">
+                          {service.deliverables.map((item) => (
+                            <li key={item} className="service-deliv-item">
+                              <CheckCircle2
+                                size={14}
+                                className="service-deliv-icon"
+                                aria-hidden="true"
+                              />
+                              <span>{item}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
 
-                      <div style={{ marginTop: '1.5rem' }}>
+                      <div className="service-drawer-cta">
                         <Button
-                          to={`${ROUTES.SERVICES}#${service.id}`}
-                          variant="secondary"
+                          to={getServiceDetailPath(service.id)}
+                          variant="primary"
                           size="sm"
                           icon={<ArrowUpRight size={14} />}
+                          iconPosition="up-right"
+                          style={{ width: '100%' }}
                         >
-                          Explore In Detail
+                          Explore Complete Scope
                         </Button>
                       </div>
                     </div>
                   </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* View All Services CTA */}
-        <div style={{ marginTop: '3.5rem', display: 'flex', justifyContent: 'center' }} data-gsap="fade-up">
-          <Button
-            to={ROUTES.SERVICES}
-            variant="secondary"
-            size="md"
-            icon={<ArrowUpRight size={16} />}
-            iconPosition="up-right"
-          >
-            View Complete Services Overview
-          </Button>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </div>
 

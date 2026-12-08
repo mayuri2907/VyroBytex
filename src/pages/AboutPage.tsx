@@ -41,7 +41,7 @@ export const AboutPage: React.FC = () => {
       <section ref={heroRef} className="services-page-hero">
         <div className="container">
           <div data-gsap="fade-up">
-            <Badge variant="concept" className="mb-4">
+            <Badge variant="concept">
               About Vyrobytex
             </Badge>
 
@@ -50,14 +50,7 @@ export const AboutPage: React.FC = () => {
               <span className="outlined-text">Grounded in Business Reality.</span>
             </h1>
 
-            <p
-              style={{
-                fontSize: 'clamp(1.125rem, 1.6vw, 1.375rem)',
-                color: 'var(--text-secondary)',
-                maxWidth: 780,
-                lineHeight: 1.65,
-              }}
-            >
+            <p className="about-hero-lead">
               Vyrobytex is an independent digital solutions company focused on building custom
               websites, bespoke software, e-commerce platforms, and practical AI integrations that
               deliver genuine commercial value.
@@ -82,42 +75,29 @@ export const AboutPage: React.FC = () => {
                 subtitle="How Vyrobytex approaches design, technology, and client collaboration."
               />
 
-              <p style={{ fontSize: '1.0625rem', color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: '1.25rem' }}>
+              <p className="about-body-p">
                 Vyrobytex was founded by <strong>{BRAND.founder}</strong> with a singular focus: to
                 help businesses establish digital experiences that are not only visually memorable, but
                 technically sound, accessible, and aligned with measurable business objectives.
               </p>
 
-              <p style={{ fontSize: '1.0625rem', color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: '1.25rem' }}>
+              <p className="about-body-p">
                 Rather than treating website development as a one-off visual task, we approach every
                 project as an essential communication tool between a company and its customers. Every
                 interaction, typographic layout, and code architecture is engineered to build authority
                 and make customer journeys effortless.
               </p>
 
-              {/* Founder Biography Card (Concise, authentic, no invented history) */}
+              {/* Founder Biography Card */}
               <div className="about-quote-box">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
-                  <div
-                    style={{
-                      width: 10,
-                      height: 10,
-                      borderRadius: '50%',
-                      backgroundColor: 'var(--color-burnt-orange)',
-                    }}
-                  />
-                  <div style={{ fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--color-warm-ivory)' }}>
-                    Founder Biography
-                  </div>
+                <div className="about-bio-eyebrow-row">
+                  <div className="about-bio-dot" aria-hidden="true" />
+                  <div className="about-bio-eyebrow">Founder Biography</div>
                 </div>
 
-                <div style={{ fontSize: '1.1875rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
-                  {BRAND.founder}
-                </div>
-                <div style={{ fontSize: '0.875rem', color: 'var(--color-burnt-orange)', fontWeight: 600, marginBottom: '1rem' }}>
-                  Founder, Vyrobytex
-                </div>
-                <p style={{ fontSize: '0.9375rem', color: 'var(--text-secondary)', lineHeight: 1.65, margin: 0 }}>
+                <div className="about-bio-name">{BRAND.founder}</div>
+                <div className="about-bio-role">Founder, Vyrobytex</div>
+                <p className="about-bio-copy">
                   Navin leads creative direction and software architecture at Vyrobytex. Working
                   directly with business owners and product teams, he bridges contemporary visual
                   design with clean full-stack engineering, ensuring every delivered system is
@@ -127,78 +107,52 @@ export const AboutPage: React.FC = () => {
             </div>
 
             {/* Approach Card */}
-            <div
-              data-gsap="fade-up"
-              style={{
-                background: 'var(--bg-surface)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: 'var(--radius-xl)',
-                padding: 'clamp(2rem, 4vw, 3rem)',
-                boxShadow: 'var(--shadow-card)',
-              }}
-            >
-              <h3
-                style={{
-                  fontSize: '1.375rem',
-                  fontWeight: 700,
-                  color: 'var(--color-warm-ivory)',
-                  marginBottom: '1.5rem',
-                }}
-              >
-                Our Delivery Ethos
-              </h3>
+            <div data-gsap="fade-up" className="about-ethos-card">
+              <h3 className="about-ethos-title">Our Delivery Ethos</h3>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
-                  <Code2 size={22} color="var(--color-burnt-orange)" style={{ flexShrink: 0, marginTop: '2px' }} />
+              <div className="about-ethos-list">
+                <div className="about-ethos-item">
+                  <Code2 size={20} className="about-ethos-icon" aria-hidden="true" />
                   <div>
-                    <h4 style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '0.25rem' }}>
-                      Bespoke Engineering
-                    </h4>
-                    <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+                    <h4 className="about-ethos-item-title">Bespoke Engineering</h4>
+                    <p className="about-ethos-item-desc">
                       Zero generic visual templates or bloated drag-and-drop page builders. Every build uses clean, modular code.
                     </p>
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
-                  <Users size={22} color="var(--color-burnt-orange)" style={{ flexShrink: 0, marginTop: '2px' }} />
+                <div className="about-ethos-item">
+                  <Users size={20} className="about-ethos-icon" aria-hidden="true" />
                   <div>
-                    <h4 style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '0.25rem' }}>
-                      Direct Founder Collaboration
-                    </h4>
-                    <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+                    <h4 className="about-ethos-item-title">Direct Founder Collaboration</h4>
+                    <p className="about-ethos-item-desc">
                       You work directly with founder Navin Chaudhary through discovery, design, and code deployment.
                     </p>
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
-                  <Compass size={22} color="var(--color-burnt-orange)" style={{ flexShrink: 0, marginTop: '2px' }} />
+                <div className="about-ethos-item">
+                  <Compass size={20} className="about-ethos-icon" aria-hidden="true" />
                   <div>
-                    <h4 style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '0.25rem' }}>
-                      Commercial Focus
-                    </h4>
-                    <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+                    <h4 className="about-ethos-item-title">Commercial Focus</h4>
+                    <p className="about-ethos-item-desc">
                       Every feature is measured against business clarity, conversion rate, and user convenience.
                     </p>
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
-                  <ShieldCheck size={22} color="var(--color-burnt-orange)" style={{ flexShrink: 0, marginTop: '2px' }} />
+                <div className="about-ethos-item">
+                  <ShieldCheck size={20} className="about-ethos-icon" aria-hidden="true" />
                   <div>
-                    <h4 style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '0.25rem' }}>
-                      Transparent Scope & Support
-                    </h4>
-                    <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+                    <h4 className="about-ethos-item-title">Transparent Scope &amp; Support</h4>
+                    <p className="about-ethos-item-desc">
                       Fixed milestone pricing with zero hidden fees and optional ongoing technical maintenance agreements.
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div style={{ marginTop: '2.5rem', paddingTop: '1.5rem', borderTop: '1px solid var(--border-subtle)' }}>
+              <div className="about-ethos-cta">
                 <Button
                   to={ROUTES.CONTACT}
                   variant="primary"
@@ -215,11 +169,11 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Section B.5: The Vyrobytex Team */}
+      {/* The Vyrobytex Team */}
       <TeamSection variant="full" id="team" />
 
-      {/* Section C: Working Principles (Directly from Prompt 2) */}
-      <section ref={principlesRef} className="section-padding" style={{ backgroundColor: 'var(--bg-secondary)', borderTop: '1px solid var(--border-subtle)' }}>
+      {/* Working Principles */}
+      <section ref={principlesRef} className="section-padding about-principles-section">
         <div className="container">
           <div data-gsap="fade-up">
             <SectionHeading
@@ -246,8 +200,8 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Section D: Work Process Timeline */}
-      <section ref={processRef} className="section-padding" style={{ backgroundColor: 'var(--bg-primary)', borderTop: '1px solid var(--border-subtle)' }}>
+      {/* Work Process Timeline */}
+      <section ref={processRef} className="section-padding about-process-section">
         <div className="container">
           <div data-gsap="fade-up">
             <SectionHeading

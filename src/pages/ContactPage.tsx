@@ -9,7 +9,7 @@ import { useScrollReveal } from '../hooks/useScrollReveal';
 import { buildBreadcrumbSchema, buildOrganizationSchema } from '../lib/seo';
 import './ContactPage.css';
 
-const InstagramIcon: React.FC<{ size?: number }> = ({ size = 22 }) => (
+const InstagramIcon: React.FC<{ size?: number }> = ({ size = 20 }) => (
   <svg
     width={size}
     height={size}
@@ -110,29 +110,20 @@ export const ContactPage: React.FC = () => {
 
   return (
     <div className="contact-page">
-      {/* Hero with Exact Required Copy */}
+      {/* Hero */}
       <section ref={heroRef} className="services-page-hero">
         <div className="container">
           <div data-gsap="fade-up">
-            <Badge variant="concept" className="mb-4">
-              Contact & Enquiries
+            <Badge variant="concept">
+              Contact &amp; Enquiries
             </Badge>
 
-            {/* Heading from Prompt 2 */}
             <h1 className="page-hero-title">
               Let's Talk About <br />
               <span className="outlined-text">Your Project.</span>
             </h1>
 
-            {/* Supporting text from Prompt 2 */}
-            <p
-              style={{
-                fontSize: 'clamp(1.125rem, 1.6vw, 1.375rem)',
-                color: 'var(--text-secondary)',
-                maxWidth: 780,
-                lineHeight: 1.65,
-              }}
-            >
+            <p className="contact-hero-lead">
               Tell us what you're building, what your business needs, or which problem you'd like to solve.
               You will hear directly from founder Navin Chaudhary.
             </p>
@@ -147,17 +138,8 @@ export const ContactPage: React.FC = () => {
             {/* Left Column: Direct Official Contact Actions */}
             <div className="contact-info-panel" data-gsap="fade-up">
               <div>
-                <h2
-                  style={{
-                    fontSize: '1.75rem',
-                    fontWeight: 800,
-                    color: 'var(--text-primary)',
-                    marginBottom: '0.75rem',
-                  }}
-                >
-                  Direct Communication Channels
-                </h2>
-                <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '2rem' }}>
+                <h2 className="contact-info-heading">Direct Communication Channels</h2>
+                <p className="contact-info-subtext">
                   Reach out directly through WhatsApp, phone, or email for project proposals, architectural consultations, and scope reviews.
                 </p>
               </div>
@@ -171,18 +153,14 @@ export const ContactPage: React.FC = () => {
                 onMouseEnter={() => setCursorMode('pointer')}
                 onMouseLeave={resetCursor}
               >
-                <div className="contact-method-icon" style={{ backgroundColor: 'rgba(34, 197, 94, 0.12)', borderColor: 'rgba(34, 197, 94, 0.3)', color: '#22C55E' }}>
-                  <MessageCircle size={22} />
+                <div className="contact-method-icon contact-method-icon--whatsapp">
+                  <MessageCircle size={20} />
                 </div>
-                <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: 'var(--text-muted)', fontWeight: 700 }}>
-                    WhatsApp Direct
-                  </div>
-                  <div style={{ fontSize: '1.125rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                    {BRAND.phoneDisplay}
-                  </div>
-                  <div style={{ fontSize: '0.75rem', color: '#16A34A', marginTop: '0.125rem', fontWeight: 600 }}>
-                    Instant messaging & chat
+                <div className="contact-method-content">
+                  <div className="contact-method-label">WhatsApp Direct</div>
+                  <div className="contact-method-value">{BRAND.phoneDisplay}</div>
+                  <div className="contact-method-note contact-method-note--tertiary">
+                    Instant messaging &amp; chat
                   </div>
                 </div>
                 <ArrowUpRight size={18} color="var(--text-muted)" />
@@ -196,16 +174,12 @@ export const ContactPage: React.FC = () => {
                 onMouseLeave={resetCursor}
               >
                 <div className="contact-method-icon">
-                  <Phone size={22} />
+                  <Phone size={20} />
                 </div>
-                <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: 'var(--text-muted)', fontWeight: 700 }}>
-                    Direct Phone Call
-                  </div>
-                  <div style={{ fontSize: '1.125rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                    {BRAND.phoneDisplay}
-                  </div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.125rem' }}>
+                <div className="contact-method-content">
+                  <div className="contact-method-label">Direct Phone Call</div>
+                  <div className="contact-method-value">{BRAND.phoneDisplay}</div>
+                  <div className="contact-method-note">
                     Mon – Sat, 9:00 AM – 7:00 PM IST
                   </div>
                 </div>
@@ -220,16 +194,12 @@ export const ContactPage: React.FC = () => {
                 onMouseLeave={resetCursor}
               >
                 <div className="contact-method-icon">
-                  <Mail size={22} />
+                  <Mail size={20} />
                 </div>
-                <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: 'var(--text-muted)', fontWeight: 700 }}>
-                    Official Business Email
-                  </div>
-                  <div style={{ fontSize: '1.0625rem', fontWeight: 700, color: 'var(--text-primary)', wordBreak: 'break-all' }}>
-                    {BRAND.email}
-                  </div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--color-burnt-orange)', marginTop: '0.125rem', fontWeight: 600 }}>
+                <div className="contact-method-content">
+                  <div className="contact-method-label">Official Business Email</div>
+                  <div className="contact-method-value">{BRAND.email}</div>
+                  <div className="contact-method-note contact-method-note--accent">
                     24–48 hr proposal turnaround
                   </div>
                 </div>
@@ -245,18 +215,14 @@ export const ContactPage: React.FC = () => {
                 onMouseEnter={() => setCursorMode('pointer')}
                 onMouseLeave={resetCursor}
               >
-                <div className="contact-method-icon" style={{ backgroundColor: 'rgba(213, 54, 7, 0.08)', borderColor: 'rgba(213, 54, 7, 0.3)', color: 'var(--color-burnt-orange)' }}>
-                  <InstagramIcon size={22} />
+                <div className="contact-method-icon">
+                  <InstagramIcon size={20} />
                 </div>
-                <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: 'var(--text-muted)', fontWeight: 700 }}>
-                    Instagram Profile
-                  </div>
-                  <div style={{ fontSize: '1.0625rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                    @vyrobytex
-                  </div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--color-burnt-orange)', marginTop: '0.125rem', fontWeight: 600 }}>
-                    Connect & view creative updates
+                <div className="contact-method-content">
+                  <div className="contact-method-label">Instagram Profile</div>
+                  <div className="contact-method-value">@vyrobytex</div>
+                  <div className="contact-method-note contact-method-note--accent">
+                    Connect &amp; view creative updates
                   </div>
                 </div>
                 <ArrowUpRight size={18} color="var(--text-muted)" />
@@ -265,16 +231,12 @@ export const ContactPage: React.FC = () => {
               {/* Status Note */}
               <div className="contact-method-card">
                 <div className="contact-method-icon">
-                  <Clock size={22} />
+                  <Clock size={20} />
                 </div>
-                <div>
-                  <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: 'var(--text-muted)', fontWeight: 700 }}>
-                    Project Review Status
-                  </div>
-                  <div style={{ fontSize: '0.9375rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-                    {BRAND.availability}
-                  </div>
-                  <div style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
+                <div className="contact-method-content">
+                  <div className="contact-method-label">Project Review Status</div>
+                  <div className="contact-method-value">{BRAND.availability}</div>
+                  <div className="contact-method-note">
                     Reviewed personally by founder {BRAND.founder}
                   </div>
                 </div>
@@ -283,47 +245,16 @@ export const ContactPage: React.FC = () => {
 
             {/* Right Column: Project Discovery Form Interface */}
             <div className="contact-form-container" data-gsap="fade-up">
-              <div style={{ marginBottom: '1.75rem' }}>
-                <span
-                  style={{
-                    fontSize: '0.75rem',
-                    fontWeight: 700,
-                    letterSpacing: '0.1em',
-                    textTransform: 'uppercase',
-                    color: 'var(--color-burnt-orange)',
-                  }}
-                >
-                  Direct Discovery Form
-                </span>
-                <h2
-                  style={{
-                    fontSize: 'clamp(1.75rem, 2.5vw, 2.25rem)',
-                    fontWeight: 800,
-                    letterSpacing: '-0.02em',
-                    color: 'var(--text-primary)',
-                    marginTop: '0.5rem',
-                  }}
-                >
-                  Tell Us About Your Project
-                </h2>
-                <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', marginTop: '0.5rem' }}>
+              <div className="contact-form-header">
+                <span className="contact-form-eyebrow">Direct Discovery Form</span>
+                <h2 className="contact-form-title">Tell Us About Your Project</h2>
+                <p className="contact-form-subtitle">
                   Fill out your project goals below. You can send your inquiry directly via your preferred email client or via WhatsApp.
                 </p>
               </div>
 
               {feedbackNotice && (
-                <div
-                  style={{
-                    background: 'rgba(213, 54, 7, 0.12)',
-                    border: '1px solid var(--color-burnt-orange)',
-                    borderRadius: 'var(--radius-md)',
-                    padding: '1.125rem',
-                    color: 'var(--color-warm-ivory)',
-                    fontSize: '0.9375rem',
-                    lineHeight: 1.6,
-                    marginBottom: '1.5rem',
-                  }}
-                >
+                <div className="contact-feedback-notice" role="status">
                   {feedbackNotice}
                 </div>
               )}
@@ -417,13 +348,13 @@ export const ContactPage: React.FC = () => {
                     <option value="Under $5,000">Under $5,000 (Targeted Build or Consultation)</option>
                     <option value="$5,000 – $15,000">$5,000 – $15,000 (Custom Web / E-Commerce)</option>
                     <option value="$15,000 – $35,000">$15,000 – $35,000 (Bespoke Software / Full Platform)</option>
-                    <option value="$35,000+">$35,000+ (Enterprise Architecture & AI Integration)</option>
+                    <option value="$35,000+">$35,000+ (Enterprise Architecture &amp; AI Integration)</option>
                   </select>
                 </div>
 
                 <div className="form-group">
                   <label htmlFor="message" className="form-label">
-                    Project Goals & Specific Requirements *
+                    Project Goals &amp; Specific Requirements *
                   </label>
                   <textarea
                     id="message"
@@ -438,7 +369,7 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 {/* Direct Action Submission Buttons */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '1rem', marginTop: '0.75rem' }}>
+                <div className="contact-submit-stack">
                   <Button
                     type="submit"
                     variant="primary"
@@ -463,17 +394,9 @@ export const ContactPage: React.FC = () => {
                   </Button>
                 </div>
 
-                {/* Transparent Notice (Complying strictly with Prompt 2 rule against fake success confirmations) */}
-                <p
-                  style={{
-                    fontSize: '0.8125rem',
-                    color: 'var(--text-muted)',
-                    textAlign: 'center',
-                    marginTop: '0.75rem',
-                    lineHeight: 1.5,
-                  }}
-                >
-                  <strong style={{ color: 'var(--color-warm-ivory)' }}>Direct Transmission:</strong>{' '}
+                {/* Transparent Notice */}
+                <p className="contact-transmission-note">
+                  <strong>Direct Transmission:</strong>{' '}
                   This form directly formats your inquiry into your email app or WhatsApp. No hidden database tracking or simulated loading states.
                 </p>
               </form>

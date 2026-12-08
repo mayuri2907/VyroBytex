@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { ROUTES, NAV_ITEMS } from '../../lib/routes';
 import { BRAND } from '../../data/content';
 import { Button } from '../ui/Button';
@@ -13,10 +13,10 @@ export const Navbar: React.FC = () => {
   const location = useLocation();
   const { setCursorMode, resetCursor } = useCursor();
 
-  // Scroll detection for blurred background header
+  // Scroll detection for sticky header elevation
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 24);
+      setIsScrolled(window.scrollY > 12);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -82,31 +82,31 @@ export const Navbar: React.FC = () => {
             ))}
           </nav>
 
-          {/* Desktop Primary CTA */}
-          <div className="header-actions">
-            <Button
-              to={ROUTES.CONTACT}
-              variant="primary"
-              size="sm"
-              icon={<ArrowUpRight size={16} />}
-              iconPosition="up-right"
-            >
-              Let's Talk
-            </Button>
-          </div>
+          {/* Actions: Primary CTA + Mobile Hamburger */}
+          <div className="header-right-controls">
+            <div className="header-actions">
+              <Button
+                to={ROUTES.CONTACT}
+                variant="primary"
+                size="sm"
+                icon={<ArrowUpRight size={16} />}
+                iconPosition="up-right"
+              >
+                Let's Talk
+              </Button>
+            </div>
 
-          {/* Mobile Menu Toggle */}
-          <button
-            type="button"
-            className={`mobile-toggle ${isMobileOpen ? 'open' : ''}`}
-            onClick={() => setIsMobileOpen(!isMobileOpen)}
-            aria-expanded={isMobileOpen}
-            aria-controls="mobile-navigation-drawer"
-            aria-label={isMobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          >
-            <span className="hamburger-line" />
-            <span className="hamburger-line" />
-          </button>
+            <button
+              type="button"
+              className={`mobile-toggle ${isMobileOpen ? 'open' : ''}`}
+              onClick={() => setIsMobileOpen(!isMobileOpen)}
+              aria-expanded={isMobileOpen}
+              aria-controls="mobile-navigation-drawer"
+              aria-label={isMobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            >
+              {isMobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+            </button>
+          </div>
         </div>
       </div>
 
