@@ -67,11 +67,9 @@ export const ProjectDetailPage: React.FC = () => {
         <div className="project-detail-hero">
           <div className="project-detail-meta-row">
             <Badge variant="concept">{project.conceptLabel}</Badge>
-            <span style={{ fontSize: '0.8125rem', color: 'var(--color-burnt-orange)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-              {project.category}
-            </span>
-            <span style={{ color: 'var(--text-muted)' }}>•</span>
-            <span style={{ fontSize: '0.875rem', color: 'var(--color-warm-ivory)' }}>{project.year}</span>
+            <span className="project-detail-category">{project.category}</span>
+            <span className="project-detail-sep" aria-hidden="true">•</span>
+            <span className="project-detail-year">{project.year}</span>
           </div>
 
           <h1 className="project-detail-headline">{project.title}</h1>
@@ -93,7 +91,7 @@ export const ProjectDetailPage: React.FC = () => {
           {/* Main Narrative Column */}
           <div>
             <div className="project-narrative-block">
-              <h2 className="project-narrative-title">Concept Background & Objective</h2>
+              <h2 className="project-narrative-title">Concept Background &amp; Objective</h2>
               <p className="project-narrative-body">{project.description}</p>
             </div>
 
@@ -103,28 +101,18 @@ export const ProjectDetailPage: React.FC = () => {
             </div>
 
             <div className="project-narrative-block">
-              <h2 className="project-narrative-title">Engineering & Architectural Solution</h2>
+              <h2 className="project-narrative-title">Engineering &amp; Architectural Solution</h2>
               <p className="project-narrative-body">{project.solution}</p>
             </div>
 
             <div className="project-narrative-block">
-              <h2 className="project-narrative-title">Architecture & Code Highlights</h2>
-              <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem', marginTop: '1rem' }}>
+              <h2 className="project-narrative-title">Architecture &amp; Code Highlights</h2>
+              <ul className="project-highlights-list">
                 {project.architectureHighlights.map((highlight) => (
-                  <li
-                    key={highlight}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'flex-start',
-                      gap: '0.75rem',
-                      fontSize: '0.9375rem',
-                      color: 'var(--text-secondary)',
-                      lineHeight: 1.6,
-                    }}
-                  >
+                  <li key={highlight} className="project-highlight-item">
                     <CheckCircle2
                       size={18}
-                      color="var(--color-burnt-orange)"
+                      color="var(--color-primary)"
                       style={{ flexShrink: 0, marginTop: '3px' }}
                     />
                     <span>{highlight}</span>
@@ -135,27 +123,10 @@ export const ProjectDetailPage: React.FC = () => {
 
             <div className="project-narrative-block">
               <h2 className="project-narrative-title">Key Interaction Design Features</h2>
-              <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem', marginTop: '1rem' }}>
+              <ul className="project-highlights-list">
                 {project.keyInteractions.map((item) => (
-                  <li
-                    key={item}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.75rem',
-                      fontSize: '0.9375rem',
-                      color: 'var(--text-secondary)',
-                    }}
-                  >
-                    <span
-                      style={{
-                        width: 6,
-                        height: 6,
-                        borderRadius: '50%',
-                        backgroundColor: 'var(--color-burnt-orange)',
-                        display: 'inline-block',
-                      }}
-                    />
+                  <li key={item} className="project-interaction-item">
+                    <span className="project-interaction-dot" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -168,16 +139,12 @@ export const ProjectDetailPage: React.FC = () => {
             <div className="project-spec-card">
               <div className="project-spec-group">
                 <div className="project-spec-label">Project Type</div>
-                <div style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-                  {project.category}
-                </div>
+                <div className="project-spec-value">{project.category}</div>
               </div>
 
               <div className="project-spec-group">
                 <div className="project-spec-label">Project Context</div>
-                <div style={{ fontSize: '0.9375rem', color: 'var(--color-warm-ivory)' }}>
-                  {project.clientOrContext}
-                </div>
+                <div className="project-spec-context">{project.clientOrContext}</div>
               </div>
 
               <div className="project-spec-group">
@@ -202,7 +169,7 @@ export const ProjectDetailPage: React.FC = () => {
                 </div>
               </div>
 
-              <div style={{ paddingTop: '1.5rem', borderTop: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', gap: '0.625rem' }}>
+              <div className="project-spec-actions">
                 <Button
                   to={ROUTES.CONTACT}
                   variant="primary"

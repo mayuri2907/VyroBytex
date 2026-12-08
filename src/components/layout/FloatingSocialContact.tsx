@@ -4,7 +4,7 @@ import { useCursor } from '../../hooks/useCursor';
 import './FloatingSocialContact.css';
 
 // Crisp, recognizable SVG Icons for WhatsApp and Instagram
-const WhatsAppIcon: React.FC<{ size?: number }> = ({ size = 20 }) => (
+const WhatsAppIcon: React.FC<{ size?: number }> = ({ size = 18 }) => (
   <svg
     width={size}
     height={size}
@@ -17,7 +17,7 @@ const WhatsAppIcon: React.FC<{ size?: number }> = ({ size = 20 }) => (
   </svg>
 );
 
-const InstagramIcon: React.FC<{ size?: number }> = ({ size = 20 }) => (
+const InstagramIcon: React.FC<{ size?: number }> = ({ size = 18 }) => (
   <svg
     width={size}
     height={size}
@@ -56,11 +56,13 @@ export const FloatingSocialContact: React.FC = () => {
           onMouseEnter={() => setCursorMode('pointer')}
           onMouseLeave={resetCursor}
         >
-          <span className="social-icon-wrapper whatsapp-icon-bg">
-            <WhatsAppIcon size={18} />
+          <span className="social-icon-wrapper">
+            <WhatsAppIcon size={16} />
           </span>
           <span className="social-btn-text">WhatsApp</span>
         </a>
+
+        <span className="social-dock-divider" aria-hidden="true" />
 
         {/* Instagram Profile Action */}
         <a
@@ -69,12 +71,12 @@ export const FloatingSocialContact: React.FC = () => {
           rel="noopener noreferrer"
           className="social-dock-btn instagram-btn"
           aria-label="Visit our Instagram"
-          title="Visit our Instagram profile (@astralxxixnax)"
+          title="Visit our Instagram profile (@vyrobytex)"
           onMouseEnter={() => setCursorMode('pointer')}
           onMouseLeave={resetCursor}
         >
-          <span className="social-icon-wrapper instagram-icon-bg">
-            <InstagramIcon size={18} />
+          <span className="social-icon-wrapper">
+            <InstagramIcon size={16} />
           </span>
           <span className="social-btn-text">Instagram</span>
         </a>

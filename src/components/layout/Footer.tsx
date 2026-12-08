@@ -8,6 +8,21 @@ import './Footer.css';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
+function getServiceFooterRoute(id: string): string {
+  switch (id) {
+    case 'web-development':
+      return ROUTES.SERVICES_WEB;
+    case 'software-dev':
+      return ROUTES.SERVICES_SOFTWARE;
+    case 'ecommerce':
+      return ROUTES.SERVICES_ECOMMERCE;
+    case 'ai-solutions':
+      return ROUTES.SERVICES_AI;
+    default:
+      return `${ROUTES.SERVICES}#${id}`;
+  }
+}
+
 export const Footer: React.FC = () => {
   const { setCursorMode, resetCursor } = useCursor();
 
@@ -28,15 +43,7 @@ export const Footer: React.FC = () => {
               onMouseLeave={resetCursor}
             >
               <span>VYROBYTEX</span>
-              <span
-                style={{
-                  width: 7,
-                  height: 7,
-                  borderRadius: '50%',
-                  backgroundColor: 'var(--color-burnt-orange)',
-                  display: 'inline-block',
-                }}
-              />
+              <span className="footer-brand-dot" aria-hidden="true" />
             </Link>
             <p className="footer-tagline">"{BRAND.tagline}"</p>
             <p className="footer-founder-note">
@@ -108,7 +115,7 @@ export const Footer: React.FC = () => {
               {SERVICES.map((s) => (
                 <li key={s.id}>
                   <Link
-                    to={ROUTES.SERVICES}
+                    to={getServiceFooterRoute(s.id)}
                     className="footer-link"
                     onMouseEnter={() => setCursorMode('pointer')}
                     onMouseLeave={resetCursor}
@@ -129,8 +136,7 @@ export const Footer: React.FC = () => {
                   href={BRAND.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="footer-link"
-                  style={{ color: 'var(--color-burnt-orange)', fontWeight: 600 }}
+                  className="footer-link footer-link-accent"
                   onMouseEnter={() => setCursorMode('pointer')}
                   onMouseLeave={resetCursor}
                   aria-label="Contact us on WhatsApp"
@@ -163,22 +169,12 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
-                <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
-                  {BRAND.availability}
-                </span>
+                <span className="footer-availability">{BRAND.availability}</span>
               </li>
               <li>
                 <Link
                   to={ROUTES.CONTACT}
-                  style={{
-                    color: 'var(--color-burnt-orange)',
-                    fontWeight: 600,
-                    fontSize: '0.9375rem',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.375rem',
-                    marginTop: '0.5rem',
-                  }}
+                  className="footer-cta-link"
                   onMouseEnter={() => setCursorMode('pointer')}
                   onMouseLeave={resetCursor}
                 >

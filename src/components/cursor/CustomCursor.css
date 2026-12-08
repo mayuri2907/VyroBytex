@@ -41,7 +41,7 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1.5px solid rgba(16, 16, 16, 0.45);
+  border: 1.5px solid rgba(34, 27, 24, 0.35);
   pointer-events: none;
   transform: translate(-50%, -50%);
   will-change: transform;
@@ -71,8 +71,8 @@
 .custom-cursor-root[data-mode="pointer"] .cursor-follower {
   width: 50px;
   height: 50px;
-  border-color: var(--color-burnt-orange);
-  background-color: rgba(213, 54, 7, 0.12);
+  border-color: var(--color-primary);
+  background-color: rgba(184, 74, 39, 0.12);
 }
 
 .custom-cursor-root[data-mode="pointer"] .cursor-dot {
@@ -85,9 +85,9 @@
 .custom-cursor-root[data-mode="view"] .cursor-follower {
   width: 82px;
   height: 82px;
-  background-color: var(--color-burnt-orange);
-  border-color: var(--color-burnt-orange);
-  box-shadow: 0 0 25px rgba(213, 54, 7, 0.5);
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 24px rgba(184, 74, 39, 0.4);
 }
 
 .custom-cursor-root[data-mode="explore"] .cursor-dot,
