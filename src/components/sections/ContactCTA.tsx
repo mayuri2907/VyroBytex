@@ -3,7 +3,6 @@ import { ArrowUpRight, MessageCircle, Mail } from 'lucide-react';
 import { ROUTES } from '../../lib/routes';
 import { BRAND } from '../../data/content';
 import { Button } from '../ui/Button';
-import { Badge } from '../ui/Badge';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import './ContactCTA.css';
 
@@ -15,14 +14,6 @@ export const ContactCTA: React.FC = () => {
       <div className="container">
         <div className="contact-cta-banner">
           <div className="contact-cta-content" data-gsap="fade-up">
-            <div className="contact-cta-badge-wrap">
-              <Badge variant="concept">
-                <span className="pulse-dot" style={{ width: 6, height: 6 }} />
-                {BRAND.availability}
-              </Badge>
-            </div>
-
-            {/* Exact Headline from Prompt 2 Section G */}
             <h2 className="contact-cta-title">
               Have an Idea?{' '}
               <span style={{ color: 'var(--color-burnt-orange)' }}>Let's Build It.</span>

@@ -52,9 +52,7 @@ export const WorkPage: React.FC = () => {
             </h1>
 
             <p className="work-hero-lead">
-              Explore our curated digital projects and high-fidelity concept architectures. Each build
-              demonstrates our standard for visual art direction, micro-interactions, responsive
-              layouts, and clean engineering.
+              Curated digital builds and concept architectures showcasing our visual direction and engineering craft.
             </p>
           </div>
         </div>
@@ -65,12 +63,10 @@ export const WorkPage: React.FC = () => {
         <div className="container">
           {/* Integrity Note */}
           <div className="work-disclaimer-box" data-gsap="fade-up">
-            <ShieldCheck size={20} color="var(--color-primary)" style={{ flexShrink: 0, marginTop: '2px' }} />
+            <ShieldCheck size={18} color="var(--color-primary)" style={{ flexShrink: 0, marginTop: '2px' }} />
             <p className="work-disclaimer-text">
               <strong>Honest Portfolio Standard:</strong>{' '}
-              All featured items are genuine design architectures or clearly identified concept showcases
-              engineered by Vyrobytex to demonstrate specific technical capabilities, interaction design, and
-              code quality.
+              Every item below is an authentic concept architecture engineered by Vyrobytex to demonstrate interface design and code quality.
             </p>
           </div>
 
@@ -143,7 +139,7 @@ export const WorkPage: React.FC = () => {
                       <p className="work-card-summary">{project.summary}</p>
 
                       <div className="project-tags-wrap">
-                        {project.tags.map((t) => (
+                        {project.tags.slice(0, 3).map((t) => (
                           <span key={t} className="project-tag">
                             {t}
                           </span>

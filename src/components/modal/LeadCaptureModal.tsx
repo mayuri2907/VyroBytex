@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { X, ArrowUpRight, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import { isCinematicIntroActive } from '../../lib/introState';
+import { BRAND } from '../../data/content';
 import { useCursor } from '../../hooks/useCursor';
 import './LeadCaptureModal.css';
 
@@ -209,7 +210,7 @@ export const LeadCaptureModal: React.FC = () => {
     const trimmedMobile = formData.mobile.trim();
     const phoneRegex = /^[+]?[(]?[0-9]{1,4}[)]?[-\s./0-9]{6,16}$/;
     if (!trimmedMobile || !phoneRegex.test(trimmedMobile)) {
-      newErrors.mobile = 'Please enter a valid phone number (e.g. +91 98765 43210).';
+      newErrors.mobile = `Please enter a valid phone number (e.g. ${BRAND.phoneDisplay}).`;
     }
 
     const trimmedEmail = formData.email.trim();
@@ -358,7 +359,7 @@ export const LeadCaptureModal: React.FC = () => {
                   name="fullName"
                   type="text"
                   autoComplete="name"
-                  placeholder="e.g. Navin Chaudhary"
+                  placeholder={`e.g. ${BRAND.founder}`}
                   className={`lead-modal-input ${errors.fullName ? 'has-error' : ''}`}
                   value={formData.fullName}
                   onChange={handleInputChange}
@@ -385,7 +386,7 @@ export const LeadCaptureModal: React.FC = () => {
                   name="mobile"
                   type="tel"
                   autoComplete="tel"
-                  placeholder="e.g. +91 98765 43210"
+                  placeholder={`e.g. ${BRAND.phoneDisplay}`}
                   className={`lead-modal-input ${errors.mobile ? 'has-error' : ''}`}
                   value={formData.mobile}
                   onChange={handleInputChange}
@@ -412,7 +413,7 @@ export const LeadCaptureModal: React.FC = () => {
                   name="email"
                   type="email"
                   autoComplete="email"
-                  placeholder="e.g. hello@example.com"
+                  placeholder={`e.g. ${BRAND.email}`}
                   className={`lead-modal-input ${errors.email ? 'has-error' : ''}`}
                   value={formData.email}
                   onChange={handleInputChange}

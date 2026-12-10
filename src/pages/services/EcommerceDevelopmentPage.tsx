@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, CheckCircle2, XCircle, ShoppingBag, CreditCard, Zap, ShieldCheck, Globe2 } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, XCircle } from 'lucide-react';
 import { ROUTES } from '../../lib/routes';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
@@ -82,7 +82,6 @@ export const EcommerceDevelopmentPage: React.FC = () => {
 
           <div className="service-hero-badges">
             <Badge variant="concept">Engineering Discipline // 03</Badge>
-            <span className="market-pill">US • UK • Canada • Australia & Global</span>
           </div>
 
           <h1 className="service-hero-title">
@@ -90,20 +89,10 @@ export const EcommerceDevelopmentPage: React.FC = () => {
           </h1>
 
           <p className="service-hero-desc">
-            Sluggish checkout kills sales. Every 100ms delay on mobile drops conversion rates by up to 7%.
-            We build high-speed headless stores and tailored Shopify experiences that handle real traffic spikes,
-            render products instantly, and turn more browsers into paying customers.
+            We build high-speed headless storefronts and tailored Shopify experiences that render products instantly, handle traffic spikes, and turn browsers into paying customers.
           </p>
 
-          <div className="tech-pills-row">
-            <span className="tech-pill highlight"><ShoppingBag size={13} /> Shopify Storefront API</span>
-            <span className="tech-pill highlight"><Zap size={13} /> Next.js / React 19 Frontend</span>
-            <span className="tech-pill"><CreditCard size={13} /> Stripe & 1-Click Express Pay</span>
-            <span className="tech-pill"><Globe2 size={13} /> Multi-Currency & Localized Tax</span>
-            <span className="tech-pill"><ShieldCheck size={13} /> PCI-DSS Compliant Security</span>
-          </div>
-
-          <div className="service-hero-actions" style={{ marginTop: '2rem' }}>
+          <div className="service-hero-actions">
             <Button
               to={ROUTES.CONTACT}
               variant="primary"
@@ -296,10 +285,6 @@ export const EcommerceDevelopmentPage: React.FC = () => {
                 We run live test transactions, verify email receipts, configure Google Analytics 4 e-commerce events, and launch.
               </p>
             </div>
-          </div>
-
-          <div className="pricing-note-box">
-            <strong>Guaranteed Conversion Architecture:</strong> Every build includes frictionless express checkout, automated transactional email templates, and Google Merchant Center / Schema product markup as standard.
           </div>
         </div>
       </section>

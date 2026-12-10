@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { FAQS } from '../../data/content';
-import { Badge } from '../ui/Badge';
 import './FAQSection.css';
 
 interface FAQSectionProps {
@@ -24,12 +23,11 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ className = '' }) => {
     <section id="faq" className={`faq-section ${className}`} aria-labelledby="faq-heading">
       <div className="faq-container">
         <div className="faq-header">
-          <Badge variant="concept">Direct Answers &amp; FAQ</Badge>
           <h2 id="faq-heading" className="faq-title">
             Answers to Common Questions
           </h2>
           <p className="faq-subtitle">
-            Clear, transparent answers for business owners, founders, and decision-makers looking to build or scale their digital presence.
+            Clear answers on scope, timelines, pricing, and how we work together.
           </p>
         </div>
 

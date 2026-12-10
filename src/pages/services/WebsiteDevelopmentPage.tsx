@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, CheckCircle2, XCircle, Code2, Gauge, Search, Sparkles, Layout } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, XCircle } from 'lucide-react';
 import { ROUTES } from '../../lib/routes';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
@@ -82,7 +82,6 @@ export const WebsiteDevelopmentPage: React.FC = () => {
 
           <div className="service-hero-badges">
             <Badge variant="concept">Engineering Discipline // 01</Badge>
-            <span className="market-pill">US • UK • Canada • Australia & Global</span>
           </div>
 
           <h1 className="service-hero-title">
@@ -90,20 +89,10 @@ export const WebsiteDevelopmentPage: React.FC = () => {
           </h1>
 
           <p className="service-hero-desc">
-            No bloated WordPress themes, no fragile plugin stacks, and no 8-second mobile load times.
-            We build clean, bespoke websites in React 19, TypeScript, and modern CSS that load in milliseconds,
-            look distinctly premium, and convert traffic into qualified inquiries.
+            No bloated WordPress themes or fragile plugin stacks. We build clean, bespoke websites in React 19, TypeScript, and modern CSS that load in milliseconds and convert traffic into qualified inquiries.
           </p>
 
-          <div className="tech-pills-row">
-            <span className="tech-pill highlight"><Code2 size={13} /> React 19 & TypeScript</span>
-            <span className="tech-pill highlight"><Gauge size={13} /> 95+ Core Web Vitals</span>
-            <span className="tech-pill"><Search size={13} /> Schema.org & Technical SEO</span>
-            <span className="tech-pill"><Layout size={13} /> Tailored Responsive CSS</span>
-            <span className="tech-pill"><Sparkles size={13} /> Micro-Interactions & GSAP</span>
-          </div>
-
-          <div className="service-hero-actions" style={{ marginTop: '2rem' }}>
+          <div className="service-hero-actions">
             <Button
               to={ROUTES.CONTACT}
               variant="primary"
@@ -296,10 +285,6 @@ export const WebsiteDevelopmentPage: React.FC = () => {
                 We configure canonical sitemaps, verify OpenGraph cards, test form submissions, and deploy to global edge CDN infrastructure.
               </p>
             </div>
-          </div>
-
-          <div className="pricing-note-box">
-            <strong>Direct Communication Guarantee:</strong> You communicate directly with founder and lead engineer Navin Chaudhary throughout the project. No junior account reps, no telephone games, and weekly live staging demos so you always know exactly what is being shipped.
           </div>
         </div>
       </section>

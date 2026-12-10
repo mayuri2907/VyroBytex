@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, CheckCircle2, XCircle, Terminal, Database, Server, Lock, Layers } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, XCircle } from 'lucide-react';
 import { ROUTES } from '../../lib/routes';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
@@ -82,7 +82,6 @@ export const CustomSoftwarePage: React.FC = () => {
 
           <div className="service-hero-badges">
             <Badge variant="concept">Engineering Discipline // 02</Badge>
-            <span className="market-pill">US • UK • Canada • Australia & Global</span>
           </div>
 
           <h1 className="service-hero-title">
@@ -90,19 +89,10 @@ export const CustomSoftwarePage: React.FC = () => {
           </h1>
 
           <p className="service-hero-desc">
-            When off-the-shelf SaaS forces your team into messy spreadsheets and manual workarounds, we build the exact tool you need.
-            Bespoke client portals, operational dashboards, and backend automations engineered to scale your operations without per-seat fees.
+            When off-the-shelf SaaS forces your team into manual workarounds, we build bespoke client portals, operational dashboards, and backend automations engineered to scale without per-seat fees.
           </p>
 
-          <div className="tech-pills-row">
-            <span className="tech-pill highlight"><Terminal size={13} /> TypeScript & Node.js</span>
-            <span className="tech-pill highlight"><Database size={13} /> PostgreSQL & Supabase</span>
-            <span className="tech-pill"><Layers size={13} /> React 19 Frontend</span>
-            <span className="tech-pill"><Lock size={13} /> Role-Based Auth (RBAC)</span>
-            <span className="tech-pill"><Server size={13} /> REST & Webhook Pipelines</span>
-          </div>
-
-          <div className="service-hero-actions" style={{ marginTop: '2rem' }}>
+          <div className="service-hero-actions">
             <Button
               to={ROUTES.CONTACT}
               variant="primary"
@@ -295,10 +285,6 @@ export const CustomSoftwarePage: React.FC = () => {
                 Deployed to secure cloud infrastructure (AWS or Vercel + Supabase) with complete Git repository transfer and training documentation.
               </p>
             </div>
-          </div>
-
-          <div className="pricing-note-box">
-            <strong>Fixed-Scope Milestones:</strong> We don't bill endless agency hourly rates. You get an exact milestone roadmap with agreed-upon deliverables and fixed pricing before kickoff.
           </div>
         </div>
       </section>

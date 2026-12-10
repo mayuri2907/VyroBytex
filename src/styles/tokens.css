@@ -62,12 +62,12 @@
   --border-accent: #B84A27;
   --border-accent-solid: #B84A27;
 
-  /* Accents & Soft Ambient Shadows */
-  --glow-orange: 0 8px 28px rgba(184, 74, 39, 0.16);
-  --glow-orange-subtle: 0 4px 14px rgba(184, 74, 39, 0.10);
-  --shadow-card: 0 1px 3px rgba(34, 27, 24, 0.04);
-  --shadow-elevated: 0 10px 28px rgba(34, 27, 24, 0.08);
-  --shadow-float: 0 12px 32px rgba(34, 27, 24, 0.12);
+  /* Accents & Soft Ambient Shadows (Minimal, Humanized) */
+  --glow-orange: 0 6px 20px rgba(184, 74, 39, 0.12);
+  --glow-orange-subtle: 0 2px 10px rgba(184, 74, 39, 0.08);
+  --shadow-card: 0 1px 2px rgba(34, 27, 24, 0.03);
+  --shadow-elevated: 0 6px 20px rgba(34, 27, 24, 0.06);
+  --shadow-float: 0 10px 28px rgba(34, 27, 24, 0.10);
 
   /* Typography */
   --font-display: 'Wix Madefor Display', sans-serif;

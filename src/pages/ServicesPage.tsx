@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, CheckCircle2, HelpCircle, Users, Layers, Terminal } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { SERVICES, FAQS } from '../data/content';
 import { ROUTES } from '../lib/routes';
 import { Button } from '../components/ui/Button';
@@ -95,7 +95,6 @@ export const ServicesPage: React.FC = () => {
                 {/* Offerings list */}
                 <div className="service-feature-block">
                   <div className="service-feature-title">
-                    <Layers size={15} aria-hidden="true" />
                     <span>Core Offerings</span>
                   </div>
                   <div className="service-offerings-chips">
@@ -110,14 +109,13 @@ export const ServicesPage: React.FC = () => {
                 {/* Problems Solved */}
                 <div className="service-feature-block">
                   <div className="service-feature-title">
-                    <HelpCircle size={15} aria-hidden="true" />
                     <span>Business Problems This Solves</span>
                   </div>
                   <div className="service-capabilities-grid">
                     {service.problemsSolved.map((prob) => (
                       <div key={prob} className="service-cap-item">
                         <CheckCircle2
-                          size={16}
+                          size={15}
                           color="var(--color-primary)"
                           style={{ flexShrink: 0, marginTop: '3px' }}
                         />
@@ -130,7 +128,6 @@ export const ServicesPage: React.FC = () => {
                 {/* Who Benefits */}
                 <div className="service-feature-block">
                   <div className="service-feature-title">
-                    <Users size={15} aria-hidden="true" />
                     <span>Who Might Benefit</span>
                   </div>
                   <div className="service-capabilities-grid">
@@ -148,7 +145,6 @@ export const ServicesPage: React.FC = () => {
               <div className="service-deliverables-box">
                 <div>
                   <div className="service-deliverables-heading">
-                    <Terminal size={15} aria-hidden="true" />
                     <span>Typical Deliverables</span>
                   </div>
 

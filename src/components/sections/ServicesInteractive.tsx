@@ -124,19 +124,6 @@ export const ServicesInteractive: React.FC = () => {
 
                     <h3 className="service-card-title">{service.title}</h3>
                     <p className="service-card-desc">{service.shortDescription}</p>
-
-                    <div className="service-card-chips">
-                      {service.offerings.slice(0, 2).map((offering) => (
-                        <span key={offering} className="service-card-chip">
-                          {offering}
-                        </span>
-                      ))}
-                      {service.offerings.length > 2 && (
-                        <span className="service-card-chip-more">
-                          +{service.offerings.length - 2} more
-                        </span>
-                      )}
-                    </div>
                   </div>
 
                   {/* Interactive Accordion Toggle */}
