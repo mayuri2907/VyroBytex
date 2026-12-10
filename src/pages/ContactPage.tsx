@@ -138,108 +138,103 @@ export const ContactPage: React.FC = () => {
             {/* Left Column: Direct Official Contact Actions */}
             <div className="contact-info-panel" data-gsap="fade-up">
               <div>
-                <h2 className="contact-info-heading">Direct Communication Channels</h2>
+                <h2 className="contact-info-heading">Direct Channels</h2>
                 <p className="contact-info-subtext">
-                  Reach out directly through WhatsApp, phone, or email for project proposals, architectural consultations, and scope reviews.
+                  Reach founder Navin Chaudhary directly via WhatsApp, phone, or email.
                 </p>
               </div>
 
-              {/* WhatsApp Card */}
-              <a
-                href={BRAND.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-method-card"
-                onMouseEnter={() => setCursorMode('pointer')}
-                onMouseLeave={resetCursor}
-              >
-                <div className="contact-method-icon contact-method-icon--whatsapp">
-                  <MessageCircle size={20} />
-                </div>
-                <div className="contact-method-content">
-                  <div className="contact-method-label">WhatsApp Direct</div>
-                  <div className="contact-method-value">{BRAND.phoneDisplay}</div>
-                  <div className="contact-method-note contact-method-note--tertiary">
-                    Instant messaging &amp; chat
+              <div className="contact-methods-list">
+                {/* WhatsApp Card */}
+                <a
+                  href={BRAND.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-method-card"
+                  onMouseEnter={() => setCursorMode('pointer')}
+                  onMouseLeave={resetCursor}
+                >
+                  <div className="contact-method-icon contact-method-icon--whatsapp">
+                    <MessageCircle size={19} />
                   </div>
-                </div>
-                <ArrowUpRight size={18} color="var(--text-muted)" />
-              </a>
+                  <div className="contact-method-content">
+                    <div className="contact-method-label">WhatsApp Direct</div>
+                    <div className="contact-method-value">{BRAND.phoneDisplay}</div>
+                    <div className="contact-method-note contact-method-note--tertiary">
+                      Instant messaging &amp; chat
+                    </div>
+                  </div>
+                  <ArrowUpRight size={17} color="var(--text-muted)" />
+                </a>
 
-              {/* Direct Call Card */}
-              <a
-                href={BRAND.callUrl}
-                className="contact-method-card"
-                onMouseEnter={() => setCursorMode('pointer')}
-                onMouseLeave={resetCursor}
-              >
-                <div className="contact-method-icon">
-                  <Phone size={20} />
-                </div>
-                <div className="contact-method-content">
-                  <div className="contact-method-label">Direct Phone Call</div>
-                  <div className="contact-method-value">{BRAND.phoneDisplay}</div>
-                  <div className="contact-method-note">
-                    Mon – Sat, 9:00 AM – 7:00 PM IST
+                {/* Direct Call Card */}
+                <a
+                  href={BRAND.callUrl}
+                  className="contact-method-card"
+                  onMouseEnter={() => setCursorMode('pointer')}
+                  onMouseLeave={resetCursor}
+                >
+                  <div className="contact-method-icon">
+                    <Phone size={19} />
                   </div>
-                </div>
-                <ArrowUpRight size={18} color="var(--text-muted)" />
-              </a>
+                  <div className="contact-method-content">
+                    <div className="contact-method-label">Direct Phone Call</div>
+                    <div className="contact-method-value">{BRAND.phoneDisplay}</div>
+                    <div className="contact-method-note">
+                      Mon – Sat, 9:00 AM – 7:00 PM IST
+                    </div>
+                  </div>
+                  <ArrowUpRight size={17} color="var(--text-muted)" />
+                </a>
 
-              {/* Email Card */}
-              <a
-                href={BRAND.emailUrl}
-                className="contact-method-card"
-                onMouseEnter={() => setCursorMode('pointer')}
-                onMouseLeave={resetCursor}
-              >
-                <div className="contact-method-icon">
-                  <Mail size={20} />
-                </div>
-                <div className="contact-method-content">
-                  <div className="contact-method-label">Official Business Email</div>
-                  <div className="contact-method-value">{BRAND.email}</div>
-                  <div className="contact-method-note contact-method-note--accent">
-                    24–48 hr proposal turnaround
+                {/* Email Card */}
+                <a
+                  href={BRAND.emailUrl}
+                  className="contact-method-card"
+                  onMouseEnter={() => setCursorMode('pointer')}
+                  onMouseLeave={resetCursor}
+                >
+                  <div className="contact-method-icon">
+                    <Mail size={19} />
                   </div>
-                </div>
-                <ArrowUpRight size={18} color="var(--text-muted)" />
-              </a>
+                  <div className="contact-method-content">
+                    <div className="contact-method-label">Business Email</div>
+                    <div className="contact-method-value">{BRAND.email}</div>
+                    <div className="contact-method-note contact-method-note--accent">
+                      24–48 hr proposal turnaround
+                    </div>
+                  </div>
+                  <ArrowUpRight size={17} color="var(--text-muted)" />
+                </a>
 
-              {/* Instagram Profile Card */}
-              <a
-                href={BRAND.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-method-card"
-                onMouseEnter={() => setCursorMode('pointer')}
-                onMouseLeave={resetCursor}
-              >
-                <div className="contact-method-icon">
-                  <InstagramIcon size={20} />
-                </div>
-                <div className="contact-method-content">
-                  <div className="contact-method-label">Instagram Profile</div>
-                  <div className="contact-method-value">@vyrobytex</div>
-                  <div className="contact-method-note contact-method-note--accent">
-                    Connect &amp; view creative updates
+                {/* Instagram Profile Card */}
+                <a
+                  href={BRAND.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-method-card"
+                  onMouseEnter={() => setCursorMode('pointer')}
+                  onMouseLeave={resetCursor}
+                >
+                  <div className="contact-method-icon">
+                    <InstagramIcon size={19} />
                   </div>
-                </div>
-                <ArrowUpRight size={18} color="var(--text-muted)" />
-              </a>
+                  <div className="contact-method-content">
+                    <div className="contact-method-label">Instagram</div>
+                    <div className="contact-method-value">@vyrobytex</div>
+                    <div className="contact-method-note contact-method-note--accent">
+                      Creative updates &amp; studio work
+                    </div>
+                  </div>
+                  <ArrowUpRight size={17} color="var(--text-muted)" />
+                </a>
+              </div>
 
-              {/* Status Note */}
-              <div className="contact-method-card">
-                <div className="contact-method-icon">
-                  <Clock size={20} />
-                </div>
-                <div className="contact-method-content">
-                  <div className="contact-method-label">Project Review Status</div>
-                  <div className="contact-method-value">{BRAND.availability}</div>
-                  <div className="contact-method-note">
-                    Reviewed personally by founder {BRAND.founder}
-                  </div>
-                </div>
+              <div className="contact-status-line">
+                <Clock size={15} color="var(--color-primary)" aria-hidden="true" />
+                <span>
+                  <strong>{BRAND.availability}</strong> — reviewed personally by {BRAND.founder}.
+                </span>
               </div>
             </div>
 
@@ -272,7 +267,7 @@ export const ContactPage: React.FC = () => {
                       required
                       aria-required="true"
                       autoComplete="name"
-                      placeholder="Jane Doe"
+                      placeholder={`e.g. ${BRAND.founder}`}
                       className="form-input"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -290,7 +285,7 @@ export const ContactPage: React.FC = () => {
                       required
                       aria-required="true"
                       autoComplete="email"
-                      placeholder="jane@company.com"
+                      placeholder={`e.g. ${BRAND.email}`}
                       className="form-input"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -308,7 +303,7 @@ export const ContactPage: React.FC = () => {
                       name="company"
                       type="text"
                       autoComplete="organization"
-                      placeholder="Acme Corp"
+                      placeholder={`e.g. ${BRAND.name}`}
                       className="form-input"
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}

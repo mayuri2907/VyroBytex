@@ -45,9 +45,11 @@ export const Footer: React.FC = () => {
               <span>VYROBYTEX</span>
               <span className="footer-brand-dot" aria-hidden="true" />
             </Link>
-            <p className="footer-tagline">"{BRAND.tagline}"</p>
+            <p className="footer-tagline">
+              Custom websites, e-commerce platforms, software, and AI solutions.
+            </p>
             <p className="footer-founder-note">
-              Founded by <strong>{BRAND.founder}</strong>. Delivering high-performance custom websites, e-commerce platforms, custom software, and AI integrations for forward-thinking businesses.
+              Founded by <strong>{BRAND.founder}</strong> • {BRAND.location}
             </p>
           </div>
 

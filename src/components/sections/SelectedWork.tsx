@@ -55,7 +55,7 @@ export const SelectedWork: React.FC = () => {
               <p className="project-summary">{featuredProject.summary}</p>
 
               <div className="project-tags-wrap">
-                {featuredProject.tags.map((tag) => (
+                {featuredProject.tags.slice(0, 3).map((tag) => (
                   <span key={tag} className="project-tag">
                     {tag}
                   </span>
@@ -155,7 +155,7 @@ export const SelectedWork: React.FC = () => {
                     <p className="secondary-project-summary">{project.summary}</p>
 
                     <div className="project-tags-wrap">
-                      {project.tags.slice(0, 3).map((tag) => (
+                      {project.tags.slice(0, 2).map((tag) => (
                         <span key={tag} className="project-tag">
                           {tag}
                         </span>

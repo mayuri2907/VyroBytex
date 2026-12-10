@@ -544,9 +544,9 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: 'brijesh-chaudhary',
     number: '03',
     name: 'BRIJESH CHAUDHARY',
-    role: 'Team Member',
+    role: 'Backend Engineer',
     image: '/images/team/brijesh-chaudhary.jpg',
-    alt: 'Portrait of Brijesh Chaudhary — Team Member at Vyrobytex',
+    alt: 'Portrait of Brijesh Chaudhary — Backend Engineer at Vyrobytex',
   },
   {
     id: 'man-chaudhari',
@@ -564,6 +564,14 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'Sales & Customer Management',
     image: '/images/team/dixit-patel.jpg',
     alt: 'Portrait of Dixit Patel — Sales & Customer Management at Vyrobytex',
+  },
+  {
+    id: 'dhyan-bhavsar',
+    number: '06',
+    name: 'DHYAN BHAVSAR',
+    role: 'Social Media Handler',
+    image: '/images/team/dhyan-bhavsar.jpg',
+    alt: 'Portrait of Dhyan Bhavsar — Social Media Handler at Vyrobytex',
   },
 ];
 

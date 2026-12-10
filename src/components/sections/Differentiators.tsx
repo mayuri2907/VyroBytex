@@ -52,7 +52,6 @@ export const Differentiators: React.FC = () => {
               onMouseLeave={resetCursor}
             >
               <div className="diff-icon-wrap">{getIcon(diff.icon)}</div>
-              <span className="diff-highlight">{diff.highlight}</span>
               <h3 className="diff-title">{diff.title}</h3>
               <p className="diff-description">{diff.description}</p>
             </div>

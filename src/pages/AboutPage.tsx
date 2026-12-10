@@ -216,24 +216,12 @@ export const AboutPage: React.FC = () => {
             />
           </div>
 
-          <div className="process-grid" data-gsap-stagger="process-card">
+          <div className="about-process-compact-grid" data-gsap-stagger="process-card">
             {PROCESS_STEPS.map((step) => (
-              <div key={step.step} className="process-card">
-                <div className="process-step-indicator">
-                  <span className="process-step-num">{step.step}</span>
-                  <span className="process-step-dot" aria-hidden="true" />
-                </div>
-                <div className="process-subtitle">{step.subtitle}</div>
-                <h3 className="process-title">{step.title}</h3>
-                <p className="process-description">{step.description}</p>
-                <div className="process-activities">
-                  {step.keyActivities.map((act) => (
-                    <div key={act} className="process-activity-item">
-                      <span className="process-activity-bullet" aria-hidden="true" />
-                      <span>{act}</span>
-                    </div>
-                  ))}
-                </div>
+              <div key={step.step} className="about-process-compact-card">
+                <span className="process-step-num">{step.step}</span>
+                <h3 className="about-process-compact-title">{step.title}</h3>
+                <p className="about-process-compact-desc">{step.subtitle}</p>
               </div>
             ))}
           </div>

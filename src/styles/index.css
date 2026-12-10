@@ -150,21 +150,21 @@ ul, ol {
 }
 
 .section-padding {
-  padding-top: clamp(3.5rem, 6vw, 4.5rem);
-  padding-bottom: clamp(3.5rem, 6vw, 4.5rem);
+  padding-top: clamp(2.75rem, 5vw, 4rem);
+  padding-bottom: clamp(2.75rem, 5vw, 4rem);
   position: relative;
 }
 
 .section-padding-sm {
-  padding-top: clamp(2rem, 4vw, 3rem);
-  padding-bottom: clamp(2rem, 4vw, 3rem);
+  padding-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  padding-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
   position: relative;
 }
 
 .page-hero-header,
 .services-page-hero {
-  padding-top: clamp(6.5rem, 11vw, 8rem);
-  padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  padding-top: clamp(6rem, 9.5vw, 7.25rem);
+  padding-bottom: clamp(2rem, 4vw, 2.75rem);
   border-bottom: 1px solid var(--border-subtle);
   background: var(--bg-primary);
 }
@@ -203,19 +203,8 @@ ul, ol {
 }
 
 .creative-highlight-pill {
-  display: inline-block;
-  max-width: 100%;
-  word-break: break-word;
-  background-color: var(--bg-surface-container);
+  display: inline;
   color: var(--color-primary) !important;
-  border: 1px solid var(--border-subtle);
-  padding: 0.04em 0.36em;
-  border-radius: var(--radius-md);
-  transition: background-color var(--duration-fast) var(--ease-out);
-}
-
-.creative-highlight-pill:hover {
-  background-color: var(--bg-surface-container-high);
 }
 
 /* Thin Divider */

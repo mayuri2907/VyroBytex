@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, CheckCircle2, XCircle, Cpu, ShieldCheck, FileSearch, Sparkles, Layers } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, XCircle } from 'lucide-react';
 import { ROUTES } from '../../lib/routes';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
@@ -82,7 +82,6 @@ export const AiSolutionsPage: React.FC = () => {
 
           <div className="service-hero-badges">
             <Badge variant="concept">Engineering Discipline // 04</Badge>
-            <span className="market-pill">US • UK • Canada • Australia & Global</span>
           </div>
 
           <h1 className="service-hero-title">
@@ -90,20 +89,10 @@ export const AiSolutionsPage: React.FC = () => {
           </h1>
 
           <p className="service-hero-desc">
-            Most business AI is either a flimsy chatbot or an expensive science experiment. We build practical tools that
-            solve real operational headaches: searching through messy internal documents, triaging customer inquiries,
-            and moving data between software without breaking.
+            We build practical AI tools grounded in your private business data: searching internal documents, triaging customer inquiries, and automating workflows reliably.
           </p>
 
-          <div className="tech-pills-row">
-            <span className="tech-pill highlight"><Cpu size={13} /> Anthropic Claude 3.5</span>
-            <span className="tech-pill highlight"><Sparkles size={13} /> OpenAI GPT-4o</span>
-            <span className="tech-pill"><Layers size={13} /> PostgreSQL + pgvector</span>
-            <span className="tech-pill"><FileSearch size={13} /> Pinecone & Qdrant</span>
-            <span className="tech-pill"><ShieldCheck size={13} /> Zero-Retention Enterprise APIs</span>
-          </div>
-
-          <div className="service-hero-actions" style={{ marginTop: '2rem' }}>
+          <div className="service-hero-actions">
             <Button
               to={ROUTES.CONTACT}
               variant="primary"
@@ -296,10 +285,6 @@ export const AiSolutionsPage: React.FC = () => {
                 Deployed to serverless cloud infrastructure with real-time latency and token monitoring. Full Git repository and IP ownership transferred to you.
               </p>
             </div>
-          </div>
-
-          <div className="pricing-note-box">
-            <strong>Direct Founder Engagement:</strong> You work directly with Navin Chaudhary and our senior engineers. No account managers or junior subcontractor layers. Fixed project bids and milestone deliverables so there are never surprises on your invoice.
           </div>
         </div>
       </section>

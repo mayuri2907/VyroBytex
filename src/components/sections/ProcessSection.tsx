@@ -35,10 +35,8 @@ export const ProcessSection: React.FC = () => {
             >
               <div className="process-step-indicator">
                 <span className="process-step-num">{step.step}</span>
-                <span className="process-step-dot" aria-hidden="true" />
               </div>
 
-              <div className="process-subtitle">{step.subtitle}</div>
               <h3 className="process-title">{step.title}</h3>
               <p className="process-description">{step.description}</p>
 

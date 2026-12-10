@@ -60,8 +60,12 @@ export const TeamSection: React.FC<TeamSectionProps> = ({
           />
         </div>
 
-        {/* Team Grid with 5 Members in Exact Sequence */}
-        <div className="team-grid" data-gsap-stagger="team-card">
+        {/* Team Grid with Dynamic Single-Row Column Count */}
+        <div
+          className="team-grid"
+          data-gsap-stagger="team-card"
+          style={{ '--team-count': TEAM_MEMBERS.length } as React.CSSProperties}
+        >
           {TEAM_MEMBERS.map((member) => {
             const hasError = imageErrors[member.id];
             const cleanedName = member.name.replace(/\b(ms|mr|mrs|dr)\.?\s+/gi, '');
@@ -80,10 +84,6 @@ export const TeamSection: React.FC<TeamSectionProps> = ({
               >
                 {/* Portrait Area (Consistent 4:5 Aspect Ratio) */}
                 <div className="team-portrait-wrap">
-                  <span className="team-number-pill" aria-hidden="true">
-                    // {member.number}
-                  </span>
-
                   {member.isFounder && (
                     <span className="team-badge-pill">Founder</span>
                   )}
