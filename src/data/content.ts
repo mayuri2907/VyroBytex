@@ -18,7 +18,7 @@ export const BRAND = {
   finalCtaHeadline: "Have an Idea? Let's Build It.",
   finalCtaSubtext:
     "Tell us what you're building, what your business needs, or which problem you'd like to solve. We review every enquiry personally.",
-  
+
   // Official Contact Details
   phoneRaw: '8155952384',
   phoneDisplay: '+91 81559 52384',
@@ -539,6 +539,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'UI/UX Designer',
     image: '/images/team/mayuri-kumari.jpg',
     alt: 'Portrait of Ms. Mayuri Kumari — UI/UX Designer at Vyrobytex',
+    instagramUrl: 'https://www.instagram.com/nysa1enyra/',
   },
   {
     id: 'brijesh-chaudhary',
@@ -547,6 +548,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'Backend Engineer',
     image: '/images/team/brijesh-chaudhary.jpg',
     alt: 'Portrait of Brijesh Chaudhary — Backend Engineer at Vyrobytex',
+    instagramUrl: 'https://www.instagram.com/brijesh._2589/',
   },
   {
     id: 'man-chaudhari',
@@ -556,6 +558,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     image: '/images/team/man-chaudhary.jpg',
     alt: 'Portrait of Man Chaudhari — Frontend Development & Marketing at Vyrobytex',
     portfolioUrl: 'https://man-chaudhari-portfolio.vercel.app',
+    instagramUrl: 'https://www.instagram.com/ch_mann_uppalana/',
   },
   {
     id: 'dixit-patel',
@@ -564,6 +567,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'Sales & Customer Management',
     image: '/images/team/dixit-patel.jpg',
     alt: 'Portrait of Dixit Patel — Sales & Customer Management at Vyrobytex',
+    instagramUrl: 'https://www.instagram.com/dixit_patel3224/',
   },
   {
     id: 'dhyan-bhavsar',
@@ -572,6 +576,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'Social Media Handler',
     image: '/images/team/dhyan-bhavsar.jpg',
     alt: 'Portrait of Dhyan Bhavsar — Social Media Handler at Vyrobytex',
+    instagramUrl: 'https://www.instagram.com/dhyan.bhavsar30/',
   },
 ];
 
